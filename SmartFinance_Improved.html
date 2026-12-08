@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#126b50">
+<title>SmartFinance — Budget & Financial Literacy</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--green:#126b50;--green2:#198766;--mint:#e8f5ef;--ink:#17231e;--muted:#718078;--line:#e5ece8;--bg:#f5f8f6;--white:#fff;--red:#c94b4b;--amber:#b7791f;--shadow:0 8px 28px #173b2b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin:0 8px 34px}.brand-mark{width:36px;height:36px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#64736b;text-align:left;padding:12px 14px;border-radius:11px;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active,.nav button:hover{background:var(--mint);color:var(--green)}.sidebar-note{margin-top:auto;background:#f2f8f4;padding:15px;border-radius:14px;color:#52645a;font-size:12px}.main{margin-left:250px;padding:28px 34px 90px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:15px}.eyebrow{color:var(--muted);font-size:13px}.topbar h1{font-size:26px;margin:2px 0 0}.user-chip{display:flex;align-items:center;gap:10px;background:#fff;padding:8px 13px;border:1px solid var(--line);border-radius:30px;font-weight:650}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#dff1e7;color:var(--green)}.page{display:none}.page.active{display:block}.grid{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}.stat-label{font-size:13px;color:var(--muted);font-weight:600}.stat-value{font-size:27px;font-weight:800;letter-spacing:-.7px;margin:8px 0 3px}.stat-foot{font-size:12px;color:var(--muted)}.stat-icon{float:right;width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:18px}.content-grid{grid-template-columns:1.35fr 1fr}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}.card h2{font-size:17px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.bar-list{display:grid;gap:15px}.bar-row{display:grid;grid-template-columns:100px 1fr 78px;gap:10px;align-items:center;font-size:13px}.track{height:9px;border-radius:20px;background:#edf2ef;overflow:hidden}.fill{height:100%;background:var(--green2);border-radius:20px}.amount{font-weight:700;text-align:right}.progress-wrap{display:flex;align-items:center;gap:15px}.ring{width:105px;height:105px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green2) var(--p),#eaf0ec 0)}.ring:before{content:"";position:absolute;width:78px;height:78px;border-radius:50%;background:white}.ring span{z-index:1;font-weight:800}.goal-list{display:grid;gap:17px}.goal{display:grid;gap:7px}.goal-top{display:flex;justify-content:space-between;font-size:13px}.btn{border:0;border-radius:10px;background:var(--green);color:#fff;padding:10px 15px;font-weight:700}.btn:hover{background:#0d5941}.btn.secondary{background:#edf5f0;color:var(--green)}.btn.ghost{background:#fff;border:1px solid var(--line);color:#45564d}.btn.danger{background:#fff0f0;color:var(--red)}.btn.smallbtn{padding:7px 10px;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}td:last-child,th:last-child{text-align:right}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf5f0;color:var(--green);font-size:11px;font-weight:700}.tag.red{background:#fff0f0;color:var(--red)}.section-title{margin:0 0 5px;font-size:21px}.section-desc{margin:0 0 20px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:700;color:#52645a}.field input,.field select,.field textarea{width:100%;border:1px solid #dce6e0;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #1987661a}.field.full{grid-column:1/-1}.form-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}.scheme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.scheme-card h3{margin:8px 0;font-size:16px}.scheme-card p{font-size:13px;color:var(--muted)}.scheme-card a{color:var(--green);font-weight:700;font-size:13px;text-decoration:none}.learn-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lesson{min-height:170px}.lesson .emoji{font-size:25px}.lesson h3{font-size:16px;margin:10px 0 5px}.lesson p{font-size:13px;color:var(--muted)}.chatbox{height:330px;overflow:auto;border:1px solid var(--line);border-radius:13px;padding:14px;background:#fbfdfb;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}.bubble{padding:10px 13px;border-radius:13px;max-width:85%;font-size:13px}.bot{background:#eaf5ef;align-self:flex-start}.user{background:var(--green);color:#fff;align-self:flex-end}.chat-form{display:flex;gap:8px}.chat-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px}.empty{text-align:center;color:var(--muted);padding:28px}.mobile-nav{display:none}.toast{position:fixed;bottom:22px;right:22px;background:#173b2b;color:#fff;padding:12px 17px;border-radius:11px;box-shadow:var(--shadow);display:none;z-index:20}.toast.show{display:block}.hint{background:#fff8e9;color:#79561a;padding:12px 14px;border-radius:11px;font-size:12px;margin-bottom:16px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.scheme-grid,.learn-grid{grid-template-columns:repeat(2,1fr)}.main{padding:24px}}
+@media(max-width:720px){.sidebar{display:none}.main{margin:0;padding:19px 15px 100px}.topbar{margin-bottom:20px}.topbar h1{font-size:22px}.user-chip{font-size:0;padding:6px}.user-chip .avatar{font-size:13px}.stats{gap:10px}.stats .card{padding:14px}.stat-value{font-size:21px}.stat-icon{width:30px;height:30px}.content-grid{grid-template-columns:1fr}.scheme-grid,.learn-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full,.form-actions{grid-column:auto}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.mobile-nav button{border:0;background:none;color:#7a8981;font-size:10px;display:grid;justify-items:center;gap:3px;padding:4px}.mobile-nav button.active{color:var(--green);font-weight:800}.mobile-nav b{font-size:19px;font-weight:500}.bar-row{grid-template-columns:82px 1fr 65px}.card{padding:16px}.section-title{font-size:19px}}
+
+/* SmartFinance experience upgrades */
+:root{color-scheme:light}
+body.dark{--ink:#e7eee9;--muted:#a5b4aa;--line:#2b3b32;--bg:#111a15;--white:#18231c;--shadow:0 8px 28px #0003;color-scheme:dark}
+body.dark .sidebar,body.dark .card,body.dark .user-chip,body.dark .mobile-nav{background:#18231c}
+body.dark .nav button{color:#b5c2b9}body.dark .nav button.active,body.dark .nav button:hover{background:#203b2e;color:#a8e2c1}
+body.dark .sidebar-note,body.dark .chatbox{background:#1e3025;color:#d0ddd4}
+body.dark .field input,body.dark .field select,body.dark .field textarea,body.dark .chat-form input{background:#111a15;color:var(--ink);border-color:#34483b}
+body.dark .ring:before{background:#18231c}
+body.dark .btn.ghost{background:#1d2a22;color:#d8e5dc;border-color:#34483b}
+body.dark .btn.secondary{background:#203b2e;color:#b8e7cb}
+body.dark .tag{background:#203b2e;color:#b8e7cb}
+body.dark .tag.red{background:#492727;color:#ffb5b5}
+body.dark .track{background:#2a3930}
+body.dark .hint{background:#3a3020;color:#f3d59a}
+.top-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 11px;font-weight:700}
+body.dark .icon-btn{background:#18231c;color:var(--ink)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--white);color:var(--ink);min-width:150px}
+.toolbar input{flex:1;min-width:190px}
+.inline-note{font-size:12px;color:var(--muted);margin-top:9px}
+.goal-actions{display:flex;gap:7px;flex-wrap:wrap}
+@media(max-width:720px){.top-actions{gap:5px}.icon-btn{padding:8px}.mobile-nav button{font-size:9px;min-width:0}.mobile-nav b{font-size:17px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">₹</span> SmartFinance</div>
+  <nav class="nav" id="sideNav">
+    <button class="active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button data-page="budget">◫ <span>Household budget</span></button>
+    <button data-page="savings">◎ <span>Savings goals</span></button>
+    <button data-page="schemes">▤ <span>Government schemes</span></button>
+    <button data-page="learn">▧ <span>Learn finance</span></button>
+    <button data-page="assistant">✧ <span>Financial assistant</span></button>
+  </nav>
+  <div class="sidebar-note"><strong>Small steps matter.</strong><br>Build healthy money habits one day at a time.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow" id="todayLabel">Your money, made clearer</div><h1 id="pageTitle">Good evening 👋</h1></div><div class="top-actions"><button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button><div class="user-chip"><span class="avatar">₹</span> My finances</div></div></header>
+
+<section class="page active" id="dashboard">
+  <div class="grid stats">
+    <div class="card"><span class="stat-icon">↗</span><div class="stat-label">Total income</div><div class="stat-value" id="totalIncome">₹0</div><div class="stat-foot">This month</div></div>
+    <div class="card"><span class="stat-icon">↘</span><div class="stat-label">Total expenses</div><div class="stat-value" id="totalExpense">₹0</div><div class="stat-foot">This month</div></div>
+    <div class="card"><span class="stat-icon">₹</span><div class="stat-label">Available balance</div><div class="stat-value" id="balance">₹0</div><div class="stat-foot">Income minus expenses</div></div>
+    <div class="card"><span class="stat-icon">⌁</span><div class="stat-label">Savings rate</div><div class="stat-value" id="savingsRate">0%</div><div class="stat-foot">Of this month's income</div></div>
+  </div>
+  <div class="grid content-grid">
+    <div class="card"><div class="card-head"><h2>Spending by category</h2><button class="btn ghost smallbtn" onclick="showPage('budget')">View budget</button></div><div class="bar-list" id="categoryBars"></div></div>
+    <div class="card"><div class="card-head"><h2>Monthly budget health</h2><span class="tag" id="budgetStatus">On track</span></div><div class="progress-wrap"><div class="ring" id="budgetRing" style="--p:0%"><span id="budgetPercent">0%</span></div><div><div class="stat-value" style="font-size:21px" id="budgetUsed">₹0</div><div class="muted small">of <span id="budgetLimit">₹0</span> planned</div><div class="small muted" id="budgetRemaining">Set a budget to begin</div></div></div></div>
+    <div class="card"><div class="card-head"><h2>Recent transactions</h2><button class="btn ghost smallbtn" onclick="showPage('budget')">See all</button></div><div id="recentTransactions"></div></div>
+    <div class="card"><div class="card-head"><h2>Savings goals</h2><button class="btn ghost smallbtn" onclick="showPage('savings')">Manage</button></div><div class="goal-list" id="dashboardGoals"></div></div>
+  </div>
+</section>
+
+<section class="page" id="budget">
+  <h2 class="section-title">Household budget</h2><p class="section-desc">Record income and expenses to understand where your money goes.</p>
+  <div class="grid content-grid">
+    <div class="card"><div class="card-head"><h2>Add a transaction</h2></div>
+      <form id="transactionForm" class="form-grid">
+        <div class="field"><label>Transaction type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+        <div class="field"><label>Amount (₹)</label><input id="txAmount" type="number" min="1" step="0.01" placeholder="e.g. 1200" required></div>
+        <div class="field"><label>Category</label><select id="txCategory"><option>Groceries</option><option>Housing</option><option>Utilities</option><option>Transport</option><option>Healthcare</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Salary</option><option>Business</option><option>Other</option></select></div>
+        <div class="field"><label>Date</label><input id="txDate" type="date" required></div>
+        <div class="field full"><label>Description</label><input id="txDescription" placeholder="e.g. Weekly groceries"></div>
+        <div class="form-actions"><button class="btn" type="submit">＋ Add transaction</button></div>
+      </form>
+    </div>
+    <div class="card"><div class="card-head"><h2>Monthly budget limit</h2></div><form id="budgetForm" class="form-grid"><div class="field full"><label>Set total monthly expense limit (₹)</label><input id="budgetInput" type="number" min="0" placeholder="e.g. 25000" required></div><div class="form-actions"><button class="btn" type="submit">Save budget</button></div></form><p class="muted small">The dashboard will compare your recorded expenses with this limit.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px"><div class="card-head"><h2>All transactions</h2><div class="actions"><button class="btn ghost smallbtn" onclick="exportCSV()">↓ CSV</button><button class="btn ghost smallbtn" onclick="exportBackup()">Backup</button><button class="btn ghost smallbtn" onclick="document.getElementById('importBackupFile').click()">Restore</button><input id="importBackupFile" type="file" accept="application/json,.json" hidden></div></div><div class="toolbar"><input id="txSearch" type="search" placeholder="Search description or category…"><select id="txFilter"><option value="all">All types</option><option value="income">Income only</option><option value="expense">Expenses only</option></select><select id="txMonth"><option value="all">All dates</option></select></div><div class="table-wrap" id="transactionTable"></div><p class="inline-note">Your information is stored on this device. Create a backup before changing phones or clearing browser data.</p></div>
+</section>
+
+<section class="page" id="savings">
+  <h2 class="section-title">Savings planner</h2><p class="section-desc">Turn your plans into achievable savings goals.</p>
+  <div class="grid content-grid">
+    <div class="card"><div class="card-head"><h2>Create a savings goal</h2></div><form id="goalForm" class="form-grid">
+      <div class="field full"><label>Goal name</label><input id="goalName" placeholder="e.g. Emergency fund" required></div>
+      <div class="field"><label>Target amount (₹)</label><input id="goalTarget" type="number" min="1" required></div>
+      <div class="field"><label>Already saved (₹)</label><input id="goalSaved" type="number" min="0" value="0"></div>
+      <div class="field full"><label>Target date (optional)</label><input id="goalDate" type="date"></div>
+      <div class="form-actions"><button class="btn">Create goal</button></div>
+    </form></div>
+    <div class="card"><h2 style="margin:0 0 12px">A simple savings habit</h2><p class="muted">Try setting aside a small, realistic amount as soon as income arrives. Keep an emergency fund goal separate from goals for planned purchases.</p><div class="hint">Tip: A common starting target is to gradually build an emergency fund that can cover essential expenses for 3–6 months. Adjust this to your situation.</div></div>
+  </div>
+  <div class="grid scheme-grid" id="goalCards" style="margin-top:18px"></div>
+</section>
+
+<section class="page" id="schemes">
+  <h2 class="section-title">Government schemes</h2><p class="section-desc">Explore selected Indian financial inclusion and savings schemes. Check current rules on official portals before applying.</p>
+  <div class="hint">Scheme information is a starting point, not an eligibility decision. Rules, rates and benefits can change; verify details with the official source or a government office.</div>
+  <div class="grid scheme-grid" id="schemeCards"></div>
+</section>
+
+<section class="page" id="learn">
+  <h2 class="section-title">Learn financial basics</h2><p class="section-desc">Short, practical lessons to help you make informed money decisions.</p>
+  <div class="grid learn-grid" id="lessonCards"></div>
+  <div class="card" style="margin-top:18px"><div class="card-head"><h2>Quick knowledge check</h2><span class="tag">3 questions</span></div><div id="quiz"></div></div>
+</section>
+
+<section class="page" id="assistant">
+  <h2 class="section-title">Financial assistant</h2><p class="section-desc">Ask general questions about budgeting, saving and financial literacy.</p>
+  <div class="card">
+    <div class="chatbox" id="chatbox"><div class="bubble bot">Hello! I can help with basic budgeting and saving ideas. Try asking “How can I reduce expenses?” or “What is an emergency fund?”</div></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Ask a financial question..." autocomplete="off" required><button class="btn">Send</button></form>
+    <p class="muted small">This is an educational, rule-based demo assistant, not a regulated financial adviser. Do not share account numbers, passwords or other sensitive details.</p>
+  </div>
+</section>
+</main>
+<nav class="mobile-nav" id="mobileNav">
+  <button class="active" data-page="dashboard"><b>▦</b>Home</button><button data-page="budget"><b>◫</b>Budget</button><button data-page="savings"><b>◎</b>Save</button><button data-page="schemes"><b>▤</b>Schemes</button><button data-page="learn"><b>▧</b>Learn</button><button data-page="assistant"><b>✧</b>Ask</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const KEY='smartfinance_v1';
+const defaults={transactions:[],budget:0,goals:[]};
+let data=loadData();
+function loadData(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));renderAll()}catch(e){notify('Could not save: device storage may be full')}}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function monthTx(){const now=new Date();return data.transactions.filter(t=>{const d=new Date(t.date+'T00:00:00');return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()})}
+function totals(){const ts=monthTx();const income=ts.filter(t=>t.type==='income').reduce((a,t)=>a+t.amount,0);const expense=ts.filter(t=>t.type==='expense').reduce((a,t)=>a+t.amount,0);return {income,expense,balance:income-expense,rate:income?Math.max(0,Math.round((income-expense)/income*100)):0}}
+function notify(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const titles={dashboard:'Your financial overview',budget:'Household budget',savings:'Savings planner',schemes:'Government schemes',learn:'Financial learning',assistant:'Ask your financial assistant'};document.getElementById('pageTitle').textContent=titles[id];window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderDashboard(){const t=totals();document.getElementById('totalIncome').textContent=money(t.income);document.getElementById('totalExpense').textContent=money(t.expense);document.getElementById('balance').textContent=money(t.balance);document.getElementById('savingsRate').textContent=t.rate+'%';const pct=data.budget?Math.min(100,Math.round(t.expense/data.budget*100)):0;document.getElementById('budgetRing').style.setProperty('--p',pct+'%');document.getElementById('budgetPercent').textContent=pct+'%';document.getElementById('budgetUsed').textContent=money(t.expense);document.getElementById('budgetLimit').textContent=money(data.budget);document.getElementById('budgetRemaining').textContent=data.budget?money(data.budget-t.expense)+' remaining':'Set a budget to begin';document.getElementById('budgetStatus').textContent=!data.budget?'No budget':pct>100?'Over budget':pct>=80?'Near limit':'On track';document.getElementById('budgetStatus').className='tag'+(pct>100?' red':'');
+const cats={};monthTx().filter(x=>x.type==='expense').forEach(x=>cats[x.category]=(cats[x.category]||0)+x.amount);const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);document.getElementById('categoryBars').innerHTML=entries.length?entries.slice(0,6).map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><div class="track"><div class="fill" style="width:${t.expense?Math.max(2,v/t.expense*100):0}%"></div></div><span class="amount">${money(v)}</span></div>`).join(''):'<div class="empty">No expenses recorded this month yet.</div>';
+const recent=[...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);document.getElementById('recentTransactions').innerHTML=recent.length?recent.map(x=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><div><strong style="font-size:13px">${esc(x.description||x.category)}</strong><div class="small muted">${esc(x.category)} · ${x.date}</div></div><strong style="color:${x.type==='income'?'var(--green)':'var(--ink)'}">${x.type==='income'?'+':'−'}${money(x.amount)}</strong></div>`).join(''):'<div class="empty">Your transactions will appear here.</div>';
+document.getElementById('dashboardGoals').innerHTML=data.goals.length?data.goals.slice(0,3).map(g=>`<div class="goal"><div class="goal-top"><strong>${esc(g.name)}</strong><span>${Math.min(100,Math.round(g.saved/g.target*100))}%</span></div><div class="track"><div class="fill" style="width:${Math.min(100,g.saved/g.target*100)}%"></div></div><div class="small muted">${money(g.saved)} of ${money(g.target)}</div></div>`).join(''):'<div class="empty">Create your first savings goal.</div>'}
+function renderTransactions(){
+ const search=(document.getElementById('txSearch')?.value||'').trim().toLowerCase();
+ const filter=document.getElementById('txFilter')?.value||'all';
+ const month=document.getElementById('txMonth')?.value||'all';
+ const rows=[...data.transactions].filter(x=>{
+   const hay=(String(x.description||'')+' '+String(x.category||'')).toLowerCase();
+   return (!search||hay.includes(search))&&(filter==='all'||x.type===filter)&&(month==='all'||x.date.slice(0,7)===month);
+ }).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('transactionTable').innerHTML=rows.length?`<table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.date}</td><td>${esc(x.description||'—')}</td><td>${esc(x.category)}</td><td><span class="tag ${x.type==='expense'?'red':''}">${x.type}</span></td><td>${money(x.amount)}</td><td><div class="actions"><button class="btn ghost smallbtn" onclick="editTx('${x.id}')">Edit</button><button class="btn danger smallbtn" onclick="deleteTx('${x.id}')">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No matching transactions. Try changing your search or filters.</div>';
+}
+function editTx(id){
+ const t=data.transactions.find(x=>x.id===id);if(!t)return;
+ const amount=prompt('Update amount (₹):',String(t.amount));if(amount===null)return;
+ const n=Number(amount);if(!(n>0)){notify('Enter a valid amount');return}
+ const description=prompt('Update description:',t.description||'');if(description===null)return;
+ t.amount=n;t.description=description.trim();save();notify('Transaction updated');
+}
+function deleteTx(id){data.transactions=data.transactions.filter(t=>t.id!==id);save();notify('Transaction deleted')}
+document.getElementById('transactionForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number(txAmount.value);if(!(amount>0))return;data.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:txType.value,amount,category:txCategory.value,date:txDate.value,description:txDescription.value.trim()});e.target.reset();txDate.value=new Date().toISOString().slice(0,10);save();notify('Transaction added')});
+document.getElementById('budgetForm').addEventListener('submit',e=>{e.preventDefault();data.budget=Number(budgetInput.value)||0;save();notify('Monthly budget saved')});
+document.getElementById('goalForm').addEventListener('submit',e=>{e.preventDefault();const target=Number(goalTarget.value),saved=Number(goalSaved.value)||0;if(!(target>0)||saved<0)return;data.goals.push({id:String(Date.now()),name:goalName.value.trim(),target,saved,date:goalDate.value});e.target.reset();save();notify('Savings goal created')});
+function renderGoals(){document.getElementById('goalCards').innerHTML=data.goals.length?data.goals.map(g=>{const p=Math.min(100,Math.round(g.saved/g.target*100));return `<div class="card"><div class="card-head"><h2>${esc(g.name)}</h2><span class="tag">${p}%</span></div><div class="stat-value">${money(g.saved)}</div><div class="muted small">of ${money(g.target)} target</div><div class="track" style="margin:14px 0"><div class="fill" style="width:${p}%"></div></div><div class="actions"><button class="btn smallbtn" onclick="addToGoal('${g.id}')">＋ Add savings</button><button class="btn danger smallbtn" onclick="deleteGoal('${g.id}')">Delete</button></div>${g.date?`<p class="small muted">Target date: ${g.date}</p>`:''}</div>`}).join(''):'<div class="card empty">No goals yet. Create one above to get started.</div>'}
+function addToGoal(id){const g=data.goals.find(x=>x.id===id);const val=Number(prompt('How much did you save? (₹)'));if(val>0){g.saved=Math.max(0,g.saved)+val;save();notify('Savings progress updated')}}
+function deleteGoal(id){data.goals=data.goals.filter(g=>g.id!==id);save();notify('Goal deleted')}
+const schemes=[
+['PM Jan Dhan Yojana','Financial inclusion','A basic bank account initiative intended to expand access to banking services, including eligible account features.','https://pmjdy.gov.in/'],
+['Atal Pension Yojana','Pension','A contributory pension scheme for eligible subscribers, subject to current age and other rules.','https://www.npscra.nsdl.co.in/scheme-details.php'],
+['Sukanya Samriddhi Account','Small savings','A government-backed savings scheme for a girl child, with account-opening and contribution rules.','https://www.indiapost.gov.in/'],
+['PM-KISAN','Farmer support','Income support for eligible landholding farmer families under scheme guidelines.','https://pmkisan.gov.in/'],
+['Public Provident Fund (PPF)','Long-term savings','A long-term government small-savings option with prescribed contribution and withdrawal rules.','https://www.indiapost.gov.in/'],
+['National Social Assistance Programme','Social assistance','Social assistance pensions for eligible beneficiaries under central and state guidelines.','https://nsap.nic.in/']
+];
+function renderSchemes(){document.getElementById('schemeCards').innerHTML=schemes.map(s=>`<div class="card scheme-card"><span class="tag">${s[1]}</span><h3>${s[0]}</h3><p>${s[2]}</p><a href="${s[3]}" target="_blank" rel="noopener">Official information ↗</a></div>`).join('')}
+const lessons=[['💰','Build a budget','List income first, then plan essential costs, savings and discretionary spending. Review actual spending regularly.'],['🛟','Emergency savings','Keep accessible savings for unexpected essential costs. Start with a manageable amount and build gradually.'],['📈','Understand interest','Simple interest is calculated on principal. Compound interest can earn or charge interest on accumulated amounts too.'],['🧾','Borrow responsibly','Compare the total repayment, fees, interest rate and late-payment consequences before taking a loan.'],['🔐','Digital payment safety','Never share OTPs, UPI PINs or passwords. Verify recipients and avoid unknown links or screen-sharing requests.'],['🛡️','Insurance basics','Insurance helps manage specified financial risks. Understand coverage, exclusions, waiting periods and premiums.']];
+function renderLessons(){document.getElementById('lessonCards').innerHTML=lessons.map(l=>`<div class="card lesson"><div class="emoji">${l[0]}</div><h3>${l[1]}</h3><p>${l[2]}</p></div>`).join('')}
+const questions=[['What is a budget mainly used for?',['To plan income and expenses','To increase taxes','To avoid saving'],0],['What should you never share with anyone?',['Public bank branch address','UPI PIN or OTP','Your monthly budget'],1],['What is an emergency fund for?',['Planned shopping','Unexpected essential expenses','Daily entertainment'],1]];
+let qIndex=0,score=0;
+function renderQuiz(){const q=questions[qIndex];document.getElementById('quiz').innerHTML=`<p><strong>Question ${qIndex+1} of ${questions.length}:</strong> ${q[0]}</p><div style="display:grid;gap:8px">${q[1].map((a,i)=>`<button class="btn ghost" style="text-align:left" onclick="answerQuiz(${i})">${a}</button>`).join('')}</div><p class="small muted" id="quizFeedback">Choose an answer.</p>`}
+function answerQuiz(i){const q=questions[qIndex];const f=document.getElementById('quizFeedback');if(i===q[2]){score++;f.textContent='Correct!';}else f.textContent='Not quite. '+q[1][q[2]]+' is the best answer.';[...document.querySelectorAll('#quiz button')].forEach(b=>b.disabled=true);const b=document.createElement('button');b.className='btn';b.style.marginTop='12px';b.textContent=qIndex===questions.length-1?'See score':'Next question';b.onclick=()=>{qIndex++;if(qIndex===questions.length){document.getElementById('quiz').innerHTML=`<strong>You scored ${score} out of ${questions.length}.</strong> <button class="btn ghost smallbtn" onclick="qIndex=0;score=0;renderQuiz()">Try again</button>`}else renderQuiz()};document.getElementById('quiz').appendChild(b)}
+function addBubble(msg,cls){const el=document.createElement('div');el.className='bubble '+cls;el.textContent=msg;chatbox.appendChild(el);chatbox.scrollTop=chatbox.scrollHeight}
+function assistantReply(q){q=q.toLowerCase();if(q.includes('reduce')||q.includes('cut')||q.includes('expense'))return 'Start by reviewing the last 30 days of spending. Separate needs from wants, check recurring subscriptions, plan grocery trips and set category limits. Avoid cutting essential healthcare or safety costs.';if(q.includes('emergency'))return 'An emergency fund is money kept aside for unexpected essential expenses such as urgent repairs or income disruption. Start with a small target, keep it accessible and build gradually toward several months of essential costs.';if(q.includes('budget')||q.includes('plan'))return 'A practical starting point is to list reliable monthly income, subtract essential bills, set aside a realistic savings amount, then assign limits to flexible spending. Review your actual spending weekly and adjust.';if(q.includes('save')||q.includes('saving'))return 'Try automating a small transfer after income arrives, naming a specific goal and tracking progress. Keep short-term emergency savings separate from long-term goals.';if(q.includes('loan')||q.includes('interest'))return 'Compare the annual interest rate, processing fees, total amount repayable, tenure, penalties and whether the rate can change. Read the Key Facts Statement and repayment schedule before accepting a loan.';if(q.includes('scheme')||q.includes('government'))return 'Use the Government Schemes section to browse selected official links. Eligibility depends on current scheme rules and your circumstances; verify details directly with the official portal or local government office.';if(q.includes('upi')||q.includes('fraud')||q.includes('scam')||q.includes('otp'))return 'Never share your UPI PIN, OTP, password or screen with anyone. You do not need to enter a UPI PIN to receive money. Verify payment requests and contact your bank through official channels if something seems suspicious.';return 'I can offer general educational guidance on budgeting, saving, loans, government schemes and digital payment safety. Try asking how to make a budget, build emergency savings or reduce expenses.'}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=chatInput.value.trim();if(!v)return;addBubble(v,'user');chatInput.value='';setTimeout(()=>addBubble(assistantReply(v),'bot'),250)});
+function exportCSV(){if(!data.transactions.length){notify('No transactions to export');return}const rows=[['Date','Type','Category','Description','Amount'],...data.transactions.map(t=>[t.date,t.type,t.category,t.description,t.amount])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='smartfinance-transactions.csv';a.click();URL.revokeObjectURL(a.href)}
+
+function exportBackup(){
+ const payload={app:'SmartFinance',version:1,exportedAt:new Date().toISOString(),data};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='smartfinance-backup.json';a.click();URL.revokeObjectURL(a.href);notify('Backup downloaded');
+}
+document.getElementById('importBackupFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());const incoming=parsed.data||parsed;
+  if(!Array.isArray(incoming.transactions)||!Array.isArray(incoming.goals)||typeof incoming.budget!=='number')throw new Error('Invalid backup');
+  if(!confirm('Restore this backup? It will replace the data currently saved on this device.'))return;
+  data={transactions:incoming.transactions,budget:incoming.budget,goals:incoming.goals};save();notify('Backup restored');
+ }catch(err){notify('Could not read this backup file')}
+ finally{e.target.value=''}
+});
+function populateMonthFilter(){
+ const el=document.getElementById('txMonth');if(!el)return;
+ const selected=el.value||'all';const months=[...new Set(data.transactions.map(t=>String(t.date||'').slice(0,7)).filter(x=>/^\\d{4}-\\d{2}$/.test(x)))].sort().reverse();
+ el.innerHTML='<option value="all">All dates</option>'+months.map(m=>`<option value="${m}">${new Date(m+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</option>`).join('');
+ el.value=months.includes(selected)?selected:'all';
+}
+function initTheme(){
+ const saved=localStorage.getItem('smartfinance_theme');if(saved==='dark')document.body.classList.add('dark');
+ const b=document.getElementById('themeToggle');b.textContent=document.body.classList.contains('dark')?'☀':'☾';
+ b.addEventListener('click',()=>{document.body.classList.toggle('dark');const dark=document.body.classList.contains('dark');localStorage.setItem('smartfinance_theme',dark?'dark':'light');b.textContent=dark?'☀':'☾'});
+}
+function renderAll(){renderDashboard();renderGoals();populateMonthFilter();renderTransactions()}
+txDate.value=new Date().toISOString().slice(0,10);budgetInput.value=data.budget||'';
+['txSearch','txFilter','txMonth'].forEach(id=>document.getElementById(id).addEventListener(id==='txSearch'?'input':'change',renderTransactions));
+initTheme();document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const hour=new Date().getHours();document.getElementById('pageTitle').textContent=hour<12?'Good morning 👋':hour<17?'Good afternoon 👋':'Good evening 👋';renderAll();renderSchemes();renderLessons();renderQuiz();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
